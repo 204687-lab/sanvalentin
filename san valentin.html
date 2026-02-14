@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Quieres ser mi San Valentín?</title>
+
+<style>
+body {
+    text-align: center;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    margin-top: 120px;
+    transition: 1s;
+}
+
+h1 {
+    color: white;
+    font-size: 40px;
+    text-shadow: 2px 2px 5px #ff4d6d;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    margin: 15px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.2);
+}
+
+#no {
+    background-color: #6c757d;
+    color: white;
+}
+
+#message {
+    font-size: 30px;
+    margin-top: 40px;
+    color: white;
+    font-weight: bold;
+}
+
+.heart {
+    position: fixed;
+    font-size: 25px;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>¿Quieres ser mi San Valentín? 💖</h1>
+
+<button id="yes" onclick="loveMessage()">Sí 💘</button>
+<button id="no" onclick="noMessage()">No 😢</button>
+
+<p id="message"></p>
+
+<script>
+function loveMessage() {
+    document.body.style.background = "#ff1e4d";
+    document.getElementById("message").innerHTML =
+    "🍎 TE AMO, MANZANITA ❤️<br><br>💍 OFICIALMENTE MI SAN VALENTÍN 💖✨";
+
+    // Lluvia intensa de corazones
+    for (let i = 0; i < 50; i++) {
+        createHeart();
+    }
+}
+
+function noMessage() {
+    var mensajes = [
+        "😏 Tú sabes que sí quieres...",
+        "Intenta otra vez 😍",
+        "El botón correcto es el rosado 💘",
+        "No funciona ese botón 😎"
+    ];
+    var random = Math.floor(Math.random() * mensajes.length);
+    document.getElementById("message").innerHTML = mensajes[random];
+}
+
+function createHeart() {
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 30 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 4000);
+}
+</script>
+
+</body>
+</html>
